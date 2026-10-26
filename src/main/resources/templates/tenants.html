@@ -28,7 +28,7 @@
 
     <section class="card mt-1">
         <h2>Create / edit</h2>
-        <form id="tenantsForm" class="split">
+        <form id="tenantsForm" class="split" novalidate>
             <div>
                 <div class="kvs">
                     <div class="k"><label for="tenant_id">Tenant ID</label></div>
@@ -80,7 +80,7 @@
             </tbody>
         </table>
 
-        <form id="subscriptionPlanForm" class="split mt-1">
+        <form id="subscriptionPlanForm" class="split mt-1" novalidate>
             <div>
                 <div class="kvs">
                     <div class="k"><label for="subscriptionPlanCodeInput">Plan code</label></div>
@@ -136,7 +136,7 @@
             </div>
         </div>
 
-        <form id="tenantSubscriptionForm" class="kvs mt-09">
+        <form id="tenantSubscriptionForm" class="kvs mt-09" novalidate>
             <div class="k"><label for="tenantSubscriptionTenant">Tenant</label></div>
             <div class="v">
                 <select id="tenantSubscriptionTenant" required></select>
@@ -184,7 +184,7 @@
             </div>
         </div>
 
-        <form id="tenantKeyForm" class="kvs mt-09">
+        <form id="tenantKeyForm" class="kvs mt-09" novalidate>
             <div class="k"><label for="tenantKeyTenant">Tenant</label></div>
             <div class="v">
                 <select id="tenantKeyTenant" required></select>

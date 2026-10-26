@@ -1,6 +1,8 @@
 import { mountDtCrud } from '../dt-crud.js';
 import { apiFetch, apiFetchAllPages } from '../api.js';
 import { LOOKUP_TYPES, populateLookupSelect } from '../lookups.js';
+import { validateRequiredFields } from '../validation.js';
+
 
 const STATUS_OPTIONS = ['ACTIVE', 'INACTIVE'];
 const SUBSCRIPTION_STATES = ['TRIALING', 'ACTIVE', 'GRACE', 'PAST_DUE', 'SUSPENDED', 'CANCELLED', 'EXPIRED'];
@@ -52,7 +54,23 @@ document.addEventListener('DOMContentLoaded', async () => {
       { data: 'tenant_id' },
       { data: 'name' },
       { data: 'status' },
-      { data: 'modified_at' },
+      {
+        data: 'modified_at',
+        render: function (data) {
+          if (!data) return '';
+
+          const date = new Date(data);
+
+          const year = date.getFullYear();
+          const month = String(date.getMonth() + 1).padStart(2, '0');
+          const day = String(date.getDate()).padStart(2, '0');
+          const hour = String(date.getHours()).padStart(2, '0');
+          const minute = String(date.getMinutes()).padStart(2, '0');
+          const second = String(date.getSeconds()).padStart(2, '0');
+
+          return `${year}-${month}-${day} ${hour}:${minute}:${second}`;
+        }
+      },
       {
         data: null,
         orderable: false,
@@ -70,6 +88,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 async function mountSubscriptionPlanCatalog() {
   const form = document.getElementById('subscriptionPlanForm');
+  console.log("subscriptionPlanForm =", form);
   if (!form) return;
 
   const tableBody = document.getElementById('subscriptionPlansTableBody');
@@ -185,6 +204,11 @@ async function mountSubscriptionPlanCatalog() {
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
+
+    if (!validateRequiredFields(form)) {
+      return;
+    }
+
     const planId = editIdInput.value || '';
     const payload = {
       plan_code: codeInput.value || null,
@@ -371,6 +395,9 @@ async function mountTenantKeyPanel() {
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (!validateRequiredFields(form)) {
+      return;
+    }
     const tenantId = tenantSelect.value;
     if (!tenantId) {
       window.mdmToast?.('Select a tenant first');
@@ -566,6 +593,9 @@ async function mountTenantSubscriptionPanel() {
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
+    if (!validateRequiredFields(form)) {
+      return;
+    }
     const tenantId = tenantSelect.value;
     if (!tenantId) {
       window.mdmToast?.('Select a tenant first');

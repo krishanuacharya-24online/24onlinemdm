@@ -20,7 +20,7 @@ api:
 
 spring:
   application:
-    name: online-mdm
+    name: 24online-devicetrust
 
   threads:
     virtual:
@@ -101,11 +101,13 @@ logging:
   level:
     root: ${LOG_LEVEL_ROOT:INFO}
     org.springframework.web: ${LOG_LEVEL_WEB:INFO}
+    org.springframework.http.codec: WARN
+    org.springframework.core.codec: WARN
     org.springframework.jdbc.core: ${LOG_LEVEL_JDBC:INFO}
     reactor.netty: ${LOG_LEVEL_NETTY:INFO}
     org.flywaydb: ${LOG_LEVEL_FLYWAY:INFO}
     org.springframework.boot.autoconfigure.flyway: ${LOG_LEVEL_FLYWAY:INFO}
-    com.e24online: ${LOG_LEVEL_APP:DEBUG}
+    com.e24online: ${LOG_LEVEL_APP:INFO}
   pattern:
     console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level [traceId=%X{traceId:-},spanId=%X{spanId:-}] %logger{36} - %msg%n"
 
@@ -210,7 +212,7 @@ mdm:
         retry-multiplier: ${POLICY_AUDIT_QUEUE_RETRY_MULTIPLIER:2.0}
         retry-max-interval-ms: ${POLICY_AUDIT_QUEUE_RETRY_MAX_INTERVAL_MS:10000}
   reference-sync:
-    enabled: ${MDM_REFERENCE_SYNC_ENABLED:true}
+    enabled: ${MDM_REFERENCE_SYNC_ENABLED:false}
     daily-cron: "${MDM_REFERENCE_SYNC_DAILY_CRON:0 10 2 * * *}"
     zone: ${MDM_REFERENCE_SYNC_ZONE:Asia/Kolkata}
     run-on-startup: ${MDM_REFERENCE_SYNC_RUN_ON_STARTUP:false}
@@ -226,3 +228,11 @@ mdm:
       request-timeout-seconds: ${MDM_REFERENCE_SYNC_APP_REQUEST_TIMEOUT_SECONDS:20}
       retries: ${MDM_REFERENCE_SYNC_APP_RETRIES:2}
       enrich-ios-from-itunes: ${MDM_REFERENCE_SYNC_APP_ENRICH_IOS_FROM_ITUNES:true}
+
+devicetrust:
+  local-pilot-enabled: ${DEVICETRUST_LOCAL_PILOT_ENABLED:false}
+  legacy-enabled: ${DEVICETRUST_LEGACY_ENABLED:false}
+  public-origin: ${DEVICETRUST_PUBLIC_ORIGIN:}
+  bootstrap:
+    username: ${DEVICETRUST_BOOTSTRAP_USERNAME:}
+    password: ${DEVICETRUST_BOOTSTRAP_PASSWORD:}

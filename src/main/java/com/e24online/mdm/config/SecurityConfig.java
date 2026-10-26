@@ -134,7 +134,9 @@ public class SecurityConfig {
                         "/assets/**"
                 ).permitAll()
                 .pathMatchers(
-                        apiVersionConfig.path("/agent/**")
+                        apiVersionConfig.path("/agent/**"),
+                        apiVersionConfig.path("/integrations/24online/**"),
+                        "/onboard/**", "/.well-known/**"
                 ).permitAll()
                 .pathMatchers(
                         "/actuator/health/liveness",
@@ -149,6 +151,8 @@ public class SecurityConfig {
                         "/v3/api-docs/**"
                 ).hasRole("PRODUCT_ADMIN")
                 .pathMatchers(apiVersionConfig.path("/admin/tenants/**"))
+                .hasRole("PRODUCT_ADMIN")
+                .pathMatchers(apiVersionConfig.path("/admin/devicetrust/**"), "/ui/devicetrust")
                 .hasRole("PRODUCT_ADMIN")
                 .pathMatchers(apiVersionConfig.path("/admin/users/**"))
                 .hasAnyRole("PRODUCT_ADMIN", "TENANT_ADMIN")

@@ -64,7 +64,8 @@ public class JwtAuthenticationFilter implements WebFilter {
         String path = request.getPath().value();
 
         // Agent APIs must use tenant headers/key authentication, not JWT cookies.
-        if (path.startsWith(apiVersionConfig.getPrefix() + "/agent/")) {
+        if (path.startsWith(apiVersionConfig.getPrefix() + "/agent/")
+                || path.startsWith(apiVersionConfig.getPrefix() + "/integrations/24online/")) {
             return chain.filter(exchange);
         }
 

@@ -1,0 +1,5 @@
+{
+  "VERIFY_API_BASE": "http://192.168.254.246:8080/v1",
+  "VERIFY_LINK_HOST": "192.168.254.246",
+  "VERIFY_LOCAL_HTTP": "true"
+}

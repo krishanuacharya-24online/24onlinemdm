@@ -66,9 +66,11 @@ public class AuditRabbitMqConfig {
 
     @Bean(name = "auditListenerContainerFactory")
     public SimpleRabbitListenerContainerFactory auditListenerContainerFactory(ConnectionFactory connectionFactory,
-                                                                              AuditQueueProperties properties) {
+                                                                              AuditQueueProperties properties,
+                                                                              @org.springframework.beans.factory.annotation.Value("${spring.rabbitmq.listener.simple.auto-startup:true}") boolean autoStartup) {
         SimpleRabbitListenerContainerFactory factory = new SimpleRabbitListenerContainerFactory();
         factory.setConnectionFactory(connectionFactory);
+        factory.setAutoStartup(autoStartup);
         factory.setDefaultRequeueRejected(false);
         factory.setConcurrentConsumers(Math.max(1, properties.getConsumerConcurrency()));
         factory.setMaxConcurrentConsumers(Math.max(

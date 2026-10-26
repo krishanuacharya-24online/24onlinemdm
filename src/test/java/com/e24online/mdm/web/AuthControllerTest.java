@@ -99,6 +99,8 @@ class AuthControllerTest {
                 localBreachedPasswordService,
                 expiredTokenRevocationService
         );
+        // Existing cases exercise retained authentication behavior in explicit compatibility mode.
+        org.springframework.test.util.ReflectionTestUtils.setField(controller, "legacyEnabled", true);
         lenient().when(jwtService.accessTtl()).thenReturn(Duration.ofMinutes(15));
         lenient().when(jwtService.refreshTtl()).thenReturn(Duration.ofDays(7));
         lenient().when(tenantRepository.findById(1L)).thenReturn(Optional.of(tenant(1L, "tenant-a")));
@@ -115,6 +117,15 @@ class AuthControllerTest {
 
         assertNotNull(response);
         assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
+    }
+
+    @Test
+    void deviceTrustDefaultRejectsTenantHumanLogin() {
+        org.springframework.test.util.ReflectionTestUtils.setField(controller, "legacyEnabled", false);
+        when(userRepository.findByUsernameAndIsDeletedFalse("subscriber")).thenReturn(Optional.of(activeUser(1L,"subscriber","hash")));
+        var response=controller.login(new LoginRequest("subscriber","password"),exchange("/auth/login")).block();
+        assertEquals(HttpStatus.UNAUTHORIZED,response.getStatusCode());
+        verify(jwtService,never()).generateAccessToken(any());
     }
 
     @Test

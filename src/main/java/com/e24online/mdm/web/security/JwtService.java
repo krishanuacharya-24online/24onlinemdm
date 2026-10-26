@@ -21,7 +21,7 @@ public class JwtService {
     private final Duration refreshTtl;
 
     public JwtService(
-            @Value("${security.jwt.secret:change-me-please-change-me-please-change-me-please}") String secret,
+            @Value("${security.jwt.secret:}") String secret,
             @Value("${security.jwt.access-ttl-seconds:900}") long accessTtlSeconds,
             @Value("${security.jwt.refresh-ttl-seconds:604800}") long refreshTtlSeconds
     ) {

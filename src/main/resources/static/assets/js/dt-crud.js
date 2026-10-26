@@ -1,4 +1,5 @@
 import { apiFetch } from './api.js';
+import { validateRequiredFields } from './validation.js';
 
 function el(id) {
   return document.getElementById(id);
@@ -54,9 +55,9 @@ function writeField(input, value) {
 
 async function confirmDanger(message, title = 'Confirm deletion') {
   if (typeof window.mdmConfirm === 'function') {
-    return window.mdmConfirm({
-      title,
-      message,
+    return await window.mdmConfirm({
+      title: title,
+      message: message,
       confirmLabel: 'Delete',
       cancelLabel: 'Cancel',
       danger: true
@@ -150,21 +151,43 @@ export function mountDtCrud({
         : row;
       resetForm(hydratedRow ?? row);
       await applyAfterFill(hydratedRow ?? row);
-      window.mdmToast?.(`Editing #${id}`);
+      window.mdmToast?.(`Editing #${row.name}`);
     } else if (act === 'del') {
+
       if (!canDeleteRow(row)) {
-        window.mdmToast?.('This record is read-only in your scope. Clone it to your tenant to delete it.');
+        window.mdmToast?.(
+            'This record is read-only in your scope. Clone it to your tenant to delete it.'
+        );
         return;
       }
-      const confirmed = await confirmDanger(`Delete #${id}?`);
+
+      // Get tenant name from DataTable row
+      const tenantName =
+          row?.name ||
+          row?.tenant_name ||
+          row?.tenantName ||
+          row?.tenant_id ||
+          row?.tenantId ||
+          id;
+
+      const confirmed = await confirmDanger(
+          `Delete ${tenantName}?`,
+          'Delete Tenant'
+      );
+
       if (!confirmed) return;
+
       await apiFetch(deleteUrl(id), {
         method: 'DELETE',
         headers: resolveRequestHeaders()
       });
+
       window.mdmToast?.('Deleted');
+
       dt.ajax.reload(null, false);
+
       resetForm(null);
+
       await applyAfterFill(null);
     } else {
       const handled = await onAction({
@@ -190,6 +213,11 @@ export function mountDtCrud({
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    console.log("Submit event fired");
+    if (!validateRequiredFields(form)) {
+      return;
+    }
+    console.log("Validation passed");
     const id = readField(editId);
     const payload = payloadFromForm();
     if (!id) {

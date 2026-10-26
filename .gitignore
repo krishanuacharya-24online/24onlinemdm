@@ -95,3 +95,11 @@ docs/_build/
 
 # Spring Boot
 spring-boot-devtools.properties
+
+# Python and native release configuration
+__pycache__/
+*.pyc
+agents/verify/android/key.properties
+agents/verify/**/*.keystore
+agents/verify/**/*.jks
+agents/verify/portal/.well-known/

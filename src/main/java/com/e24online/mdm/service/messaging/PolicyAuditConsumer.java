@@ -19,6 +19,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 @Service
+@org.springframework.boot.autoconfigure.condition.ConditionalOnProperty(name="devicetrust.legacy-enabled", havingValue="true")
 public class PolicyAuditConsumer {
 
     private static final Logger log = LoggerFactory.getLogger(PolicyAuditConsumer.class);

@@ -2,7 +2,7 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org" th:fragment="layout(content)">
 <head>
     <meta charset="UTF-8"/>
-    <title th:text="${title} ?: 'MDM Console'">MDM Console</title>
+    <title th:text="${title} ?: 'DeviceTrust Console'">DeviceTrust Console</title>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <meta name="api-version" th:content="${apiVersionPrefix}"/>
     <link rel="stylesheet" th:href="@{/assets/css/app.css(v=202603176)}"/>
@@ -12,6 +12,17 @@
     <script th:src="@{/assets/js/dt-helpers.js(v=202603062)}" defer></script>
     <script th:src="@{/assets/js/app.js(v=2026032304)}" defer></script>
     <script type="module" th:src="@{/assets/js/reference-sync.js(v=202603176)}"></script>
+    <style>
+        .input-error{
+            border:1px solid #dc3545 !important;
+        }
+
+        .field-error{
+            color:#dc3545;
+            font-size:12px;
+            margin-top:4px;
+        }
+    </style>
 </head>
 <body class="page-loading">
 <div id="pageLoader" class="page-loader" role="status" aria-live="polite" aria-label="Loading page">
@@ -25,7 +36,7 @@
     <header>
         <div class="brand">
             <div class="brand-pill"></div>
-            <span>24Online MDM</span>
+            <span>24online DeviceTrust</span>
         </div>
         <div class="header-right">
             <button id="menuToggleBtn" type="button" class="secondary menu-toggle" aria-expanded="true" aria-controls="primaryNavShell">
@@ -106,7 +117,7 @@
     <div id="navBackdrop" class="nav-backdrop"></div>
 
     <footer>
-        <span>24online MDM & posture engine</span>
+        <span>24online DeviceTrust</span>
     </footer>
 </div>
 </body>

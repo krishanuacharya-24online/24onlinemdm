@@ -6,15 +6,15 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.0.6</version>
+        <version>4.1.2</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
 
     <groupId>com.e24online</groupId>
-    <artifactId>24onlinemdm</artifactId>
+    <artifactId>24online-devicetrust</artifactId>
     <version>0.0.1</version>
-    <name>24onlinemdm</name>
-    <description>High-performance MDM &amp; device posture service</description>
+    <name>24online DeviceTrust</name>
+    <description>Device enrollment, posture assessment and compliance reporting for 24online</description>
 
     <properties>
         <java.version>25</java.version>

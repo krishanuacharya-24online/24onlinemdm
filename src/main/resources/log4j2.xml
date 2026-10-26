@@ -10,6 +10,10 @@
     <Loggers>
         <Logger name="org.springframework" level="INFO"/>
         <Logger name="org.springframework.web" level="INFO"/>
+        <!-- HTTP codecs can log enrollment tickets, tokens and passwords at DEBUG. -->
+        <Logger name="org.springframework.http.codec" level="WARN"/>
+        <Logger name="org.springframework.core.codec" level="WARN"/>
+        <Logger name="org.springframework.jdbc.core" level="INFO"/>
 
         <Root level="INFO">
             <AppenderRef ref="Console"/>

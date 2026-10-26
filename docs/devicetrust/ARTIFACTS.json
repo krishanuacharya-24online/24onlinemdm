@@ -1,0 +1,14 @@
+[
+  {
+    "path": "target/24onlinemdm.jar",
+    "bytes": 67942633,
+    "sha256": "3edb363277d909969242d42a083b79b1189072453981864b631b81f265a0604a",
+    "kind": "executable Java service"
+  },
+  {
+    "path": "agents/verify/build/app/outputs/flutter-apk/app-debug.apk",
+    "bytes": 182690794,
+    "sha256": "0d78817175884a7768060b50d5f4a26d98e3511b20a8a441bb2c72f141a97c4a",
+    "kind": "local Wi-Fi debug APK; not a signed release"
+  }
+]

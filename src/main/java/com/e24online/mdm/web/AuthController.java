@@ -40,6 +40,10 @@ public class AuthController {
 
     private static final String ACCESS_COOKIE = "ACCESS_TOKEN";
     private static final String REFRESH_COOKIE = "REFRESH_TOKEN";
+    @org.springframework.beans.factory.annotation.Value("${security.cookies.secure:true}")
+    private boolean secureCookies = true;
+    @org.springframework.beans.factory.annotation.Value("${devicetrust.legacy-enabled:false}")
+    private boolean legacyEnabled;
 
     private final AuthUserRepository userRepository;
     private final AuthRefreshTokenRepository refreshRepository;
@@ -95,6 +99,10 @@ public class AuthController {
                 return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
             }
             AuthUser user = userOpt.get();
+            if (!legacyEnabled && !"PRODUCT_ADMIN".equals(user.getRole())) {
+                auditLoginEvent("FAILURE", username, user, "OPERATOR_ONLY");
+                return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+            }
             if (!"ACTIVE".equalsIgnoreCase(user.getStatus())) {
                 auditLoginEvent("FAILURE", username, user, "USER_NOT_ACTIVE");
                 return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
@@ -193,6 +201,9 @@ public class AuthController {
 
             Long userId = claims.get("uid", Long.class);
             AuthUser user = userRepository.findById(userId).orElse(null);
+            if (user != null && !legacyEnabled && !"PRODUCT_ADMIN".equals(user.getRole())) {
+                return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+            }
             if (user == null || !"ACTIVE".equalsIgnoreCase(user.getStatus()) || user.isDeleted()) {
                 auditRefreshEvent("FAILURE", null, userId, actor, "USER_NOT_ACTIVE");
                 return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
@@ -314,7 +325,7 @@ public class AuthController {
     private void addRefreshCookie(ServerWebExchange exchange, String refresh) {
         ResponseCookie refreshCookie = ResponseCookie.from(REFRESH_COOKIE, refresh)
                 .httpOnly(true)
-                .secure(false)
+                .secure(secureCookies)
                 .path("/")
                 .maxAge(refreshTokenMaxAgeSeconds())
                 .sameSite("Strict")
@@ -325,7 +336,7 @@ public class AuthController {
     private void addAccessCookie(ServerWebExchange exchange, String access) {
         ResponseCookie accessCookie = ResponseCookie.from(ACCESS_COOKIE, access)
                 .httpOnly(true)
-                .secure(false)
+                .secure(secureCookies)
                 .path("/")
                 .maxAge(accessTokenMaxAgeSeconds())
                 .sameSite("Lax")
